@@ -25,9 +25,8 @@ I care more about whether a check can actually fail than about whether it is gre
 A few habits that show up throughout these repos:
 
 - **Every guard ships with a mutation harness.** If I can delete a rule and the test
-  suite stays green, that rule was never tested — it was decoration. The commit hook
-  in [dotclaude](https://github.com/SAMPETERSEN007-byte/dotclaude) refuses to let me
-  commit until all of its mutations are killed.
+  suite stays green, that rule was never tested — it was decoration. My commit hook
+  refuses the commit until every mutation of its own rules has been killed.
 - **A zero is a measurement, not an absence.** The most expensive bugs I have written
   all looked like clean results: a scan whose range was empty, a checker that shared
   the engine's own assumption, a guard whose precondition could never hold.
