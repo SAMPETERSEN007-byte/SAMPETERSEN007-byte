@@ -1,43 +1,9 @@
 ## Sam Petersen
 
-I design, build and ship consumer software on my own — iOS and web, from the first
-sketch to the App Store listing and the payment webhook.
+I founded [Synapse](https://learnsynapse.app), where people practice using AI and get feedback on their work.
 
-### Shipped
+### Two engineering decisions
 
-**[Synapse — Learn AI & Prompting](https://apps.apple.com/us/app/synapse-learn-ai-prompting/id6760946880)** · live on the App Store
-A structured course app for learning to work with language models. SwiftUI, Firebase
-Auth and Firestore, StoreKit 2 subscriptions, Cloud Functions for entitlement and
-receipt handling. [learnsynapse.app](https://learnsynapse.app)
+**When to stop.** I wrote a tool to flag breaking API changes. Its best finding was a Stripe field that disappeared between SDK versions. I put the same line through the TypeScript compiler with both versions. The newer one failed on exactly that field. I shelved the tool.
 
-**[HUE](https://huebloom.app)** · live at huebloom.app
-Personal colour analysis from a single selfie. Browser-side face and lighting
-detection, the classifier itself server-side in a Cloudflare Worker, Stripe checkout,
-and an HMAC-signed entitlement token so the paid report cannot be unlocked by editing
-a URL.
-
-**[Firefly Garden](https://sampetersen007-byte.github.io/firefly-garden-site/)** · TestFlight
-A logic puzzle game — 100 handmade levels across four worlds, plus an endless mode.
-
-### How I work
-
-I care more about whether a check can actually fail than about whether it is green.
-A few habits that show up throughout these repos:
-
-- **Every guard ships with a mutation harness.** If I can delete a rule and the test
-  suite stays green, that rule was never tested — it was decoration. My commit hook
-  refuses the commit until every mutation of its own rules has been killed.
-- **A zero is a measurement, not an absence.** The most expensive bugs I have written
-  all looked like clean results: a scan whose range was empty, a checker that shared
-  the engine's own assumption, a guard whose precondition could never hold.
-- **Negative results get written down.** [apidrift](https://github.com/SAMPETERSEN007-byte/apidrift)
-  is an API-drift detector I stopped building, with the audit trail explaining why the
-  compiler already did the job better. Knowing when to stop is worth as much as
-  knowing how to start.
-
-### Also here
-
-Prediction-market research, a market-demand scanner, an auto-tracking turret, and the
-tooling that runs the rest of it. Most of my work lives in private repositories; the
-contribution graph is the honest shape of it.
-
+**Where to check payment.** For [HUE](https://huebloom.app), customers need to reopen a paid report from an email. The server signs the access token. The [tests](https://github.com/SAMPETERSEN007-byte/hue/blob/main/worker/test-unlock-token.js) show which requests should fail.
