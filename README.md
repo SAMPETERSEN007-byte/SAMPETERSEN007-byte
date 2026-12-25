@@ -2,7 +2,11 @@
 
 I founded [Synapse](https://learnsynapse.app), where people practice using AI and get feedback on their work.
 
+[Firefly Garden](https://fireflygarden.app) is a logic puzzle game for iOS and Android. 100 puzzles, each with exactly one answer, and a new one every day.
+
 [unsold](https://github.com/SAMPETERSEN007-byte/unsold) is a read-only command-line tool that finds App Store subscriptions nobody can buy. I wrote it after finding that four of Synapse's five were on sale in zero countries.
+
+[Personal eVTOL design studies](https://github.com/SAMPETERSEN007-byte/evtol-design-studies) compares ten concepts for a small electric aircraft, with CAD files. Nothing has been built or flown.
 
 ### Two engineering decisions
 
